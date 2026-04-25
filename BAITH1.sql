@@ -1,0 +1,27 @@
+CREATE DATABASE bookmanager;
+
+USE bookmanager;
+
+CREATE TABLE authors(
+id INT PRIMARY KEY AUTO_INCREMENT,
+full_name VARCHAR(100) NOT NULL,
+birth_year INT,
+nationaly VARCHAR(50)
+);
+
+CREATE TABLE books(
+id INT PRIMARY KEY AUTO_INCREMENT,
+book_name VARCHAR(255) NOT NULL,
+publish_year DATE,
+price DECIMAL(12,2)  NOT NULL DEFAULT 0,
+author_id int,
+FOREIGN KEY (id) REFERENCES authors (id)
+);
+
+CREATE TABLE customers(
+id INT PRIMARY KEY AUTO_INCREMENT,
+full_name VARCHAR(100) NOT NULL,
+email VARCHAR(255) NOT NULL UNIQUE,
+phone VARCHAR(10) NOT NULL UNIQUE,
+registration_date TIMESTAMP
+);
